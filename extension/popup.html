@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookmarkVault</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 360px;
+      min-height: 200px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0a0e1a;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    .header {
+      padding: 16px 20px 12px;
+      background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(6,182,212,0.1));
+      border-bottom: 1px solid rgba(59,130,246,0.2);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-icon { font-size: 22px; }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #06b6d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-version {
+      margin-left: auto;
+      font-size: 11px;
+      color: #64748b;
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .content { padding: 16px 20px; }
+
+    .status-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .status-banner.info {
+      display: block;
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(59,130,246,0.25);
+      color: #93c5fd;
+    }
+
+    .status-banner.error {
+      display: block;
+      background: rgba(239,68,68,0.12);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #fca5a5;
+    }
+
+    .status-banner.success {
+      display: block;
+      background: rgba(52,211,153,0.12);
+      border: 1px solid rgba(52,211,153,0.25);
+      color: #6ee7b7;
+    }
+
+    .status-banner.running {
+      display: block;
+      background: rgba(251,191,36,0.12);
+      border: 1px solid rgba(251,191,36,0.25);
+      color: #fcd34d;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .date-filters {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .date-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-group label {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+
+    .date-group input[type="date"] {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      color: #e2e8f0;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .date-group input[type="date"]:focus {
+      border-color: rgba(59,130,246,0.5);
+    }
+
+    .date-group input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.7);
+      cursor: pointer;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      box-shadow: 0 2px 12px rgba(59,130,246,0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      box-shadow: 0 4px 20px rgba(59,130,246,0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-stop {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: white;
+      box-shadow: 0 2px 12px rgba(239,68,68,0.3);
+    }
+
+    .btn-stop:hover {
+      background: linear-gradient(135deg, #f87171, #ef4444);
+    }
+
+    .progress-section {
+      display: none;
+      margin-top: 14px;
+    }
+
+    .progress-section.visible { display: block; }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3b82f6, #06b6d4);
+      border-radius: 6px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .progress-count {
+      font-weight: 600;
+      color: #3b82f6;
+    }
+
+    .footer {
+      padding: 12px 20px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 11px;
+      color: #475569;
+    }
+
+    .footer-text a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .help-text {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.5;
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .help-text strong {
+      color: #94a3b8;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    .pulsing { animation: pulse 1.5s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="header-icon">🏛️</span>
+    <span class="header-title">BookmarkVault</span>
+    <span class="header-version">v1.0</span>
+  </div>
+
+  <div class="content">
+    <div id="status-banner" class="status-banner"></div>
+
+    <div class="section-label">Date Filter (optional)</div>
+    <div class="date-filters">
+      <div class="date-group">
+        <label for="date-from">From</label>
+        <input type="date" id="date-from">
+      </div>
+      <div class="date-group">
+        <label for="date-to">To</label>
+        <input type="date" id="date-to">
+      </div>
+    </div>
+
+    <button id="btn-extract" class="btn btn-primary">
+      <span>🚀</span>
+      <span>Extract Bookmarks</span>
+    </button>
+
+    <div id="progress-section" class="progress-section">
+      <div class="progress-bar-track">
+        <div id="progress-fill" class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-stats">
+        <span id="progress-status">Preparing...</span>
+        <span id="progress-count" class="progress-count">0</span>
+      </div>
+    </div>
+
+    <div id="help-section" class="help-text">
+      <strong>How it works:</strong> Navigate to <a href="https://x.com/i/bookmarks" target="_blank">x.com/i/bookmarks</a>, then click Extract. The extension auto-scrolls and captures every bookmark. No API keys needed.
+    </div>
+  </div>
+
+  <div class="footer">
+    <span class="footer-text">🔒 100% local. No data leaves your browser.</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

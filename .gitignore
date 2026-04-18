@@ -1,0 +1,15 @@
+# Data files
+*.json
+!manifest.json
+!skills-lock.json
+!package.json
+!package-lock.json
+
+# Environment
+node_modules/
+.env
+
+# Generated/Agent folders if necessary
+# .agent/
+# .agents/
+# .claude/

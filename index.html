@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Extract and analyze your Twitter/X bookmarks. Privacy-first, runs entirely in your browser. No API keys needed.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.twimg.com https://pbs.twimg.com blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net;">
+  
+  <title>BookmarkVault — Twitter/X Bookmark Analyzer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ══════ HEADER ══════ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <div class="header__logo">
+        <span class="header__logo-icon">🏛️</span>
+        <div class="header__logo-text"><span>BookmarkVault</span></div>
+      </div>
+      <nav class="header__nav" id="nav">
+        <button class="header__nav-btn active" data-view="import" id="nav-import">
+          <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg> Extract
+        </button>
+        <button class="header__nav-btn" data-view="dashboard" id="nav-dashboard" disabled>
+          <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg> Dashboard
+        </button>
+        <button class="header__nav-btn" data-view="analytics" id="nav-analytics" disabled>
+          <svg style="width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> Analytics
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════ IMPORT VIEW ══════ -->
+  <main>
+    <section class="view active" id="view-import">
+      <div class="container import-view">
+        <div class="import-hero fade-in-up">
+          <h1>🏛️ <span class="gradient">Extract & Analyze</span><br>Your X Bookmarks</h1>
+          <p>Privacy-first bookmark analyzer. Everything runs in your browser. No data leaves your machine. No API keys needed.</p>
+        </div>
+
+        <!-- Steps -->
+        <div class="steps">
+          <div class="step-card fade-in-up delay-1">
+            <div class="step-number">1</div>
+            <h3>Install Bookmarklet</h3>
+            <p>Drag the button below to your <strong>bookmarks bar</strong>. This is a one-time setup — it creates a magic button in your browser.</p>
+            <div style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);">
+              Tip: If bookmarks bar is hidden, press <kbd style="background:var(--bg-input);padding:2px 6px;border-radius:4px;font-family:var(--font-mono);">Ctrl+Shift+B</kbd>
+            </div>
+          </div>
+          <div class="step-card fade-in-up delay-2">
+            <div class="step-number">2</div>
+            <h3>Click on X.com</h3>
+            <p>Go to <a href="https://x.com/i/bookmarks" target="_blank" rel="noopener">x.com/i/bookmarks</a>, then click the bookmarklet in your toolbar. It auto-scrolls and captures everything.</p>
+          </div>
+          <div class="step-card fade-in-up delay-3">
+            <div class="step-number">3</div>
+            <h3>Import & Analyze</h3>
+            <p>The extractor downloads a JSON file. Upload it below to see analytics — top authors, engagement charts, word clouds, and more.</p>
+          </div>
+        </div>
+
+        <!-- Bookmarklet Section -->
+        <div class="bookmarklet-section fade-in-up delay-2">
+          <div class="bookmarklet-box">
+            <div class="bookmarklet-instructions">
+              <h3>⬇️ Add the button to your bookmarks bar</h3>
+              <p>One-time setup to create a magic extraction button in your browser.</p>
+            </div>
+            
+            <div style="display:flex; flex-direction:column; gap: var(--space-md); margin-top: var(--space-md);">
+              <!-- Option A: Drag -->
+              <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: var(--text-secondary);">Option A: Drag & Drop (Firefox / Safari)</div>
+                <div class="bookmarklet-drag-area" style="margin: 0; padding: 12px;">
+                  <a class="bookmarklet-btn" id="bookmarklet-link" href="#" title="Drag me to your bookmarks bar!">
+                    🏛️ Extract Bookmarks
+                  </a>
+                  <div class="bookmarklet-arrow">
+                    <span>⬆️</span>
+                    <span style="font-size:0.8rem;color:var(--text-muted);">Drag up to bookmarks bar</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Option B: Manual -->
+              <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+                <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: var(--text-secondary);">Option B: Manual (Required for Chrome / Edge)</div>
+                <ol style="margin: 0; padding-left: 20px; font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                  <li>Click <button onclick="App.copyBookmarklet()" style="background:var(--accent-blue);color:white;border:none;border-radius:4px;padding:2px 6px;cursor:pointer;font-size:0.75rem;">Copy URL</button> to copy the extraction script.</li>
+                  <li>Right-click your browser's bookmarks bar and select <strong>Add page / Add bookmark</strong>.</li>
+                  <li>Name it <em>BookmarkVault Extractor</em>.</li>
+                  <li>Paste the copied script into the URL field and save.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alternative: Copy Script (for users where bookmarklet doesn't work) -->
+          <details class="advanced-toggle" id="advanced-section">
+            <summary class="advanced-summary">
+              🔧 Alternative: Copy script to console <span style="color:var(--text-dim);font-weight:400;">(if bookmarklet doesn't work)</span>
+            </summary>
+            <div class="script-container" style="margin-top:var(--space-md);">
+              <div class="script-header">
+                <h3>Console Script</h3>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-primary" id="btn-copy-script" onclick="App.copyScript()">
+                    📋 Copy Script
+                  </button>
+                </div>
+              </div>
+              <div class="script-body" id="script-body">
+                <pre id="script-content"></pre>
+              </div>
+              <div style="padding:12px 20px;background:rgba(59,130,246,0.08);border-top:1px solid var(--border-subtle);font-size:0.8rem;color:var(--text-secondary);">
+                <strong>How to use:</strong> Go to x.com/i/bookmarks → Press F12 → Console tab → Paste script → Press Enter
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Import Area -->
+        <div class="import-area fade-in-up">
+          <h2 style="margin-bottom: var(--space-lg);">Import Extracted Data</h2>
+          
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="drop-zone">
+            <div class="drop-zone__icon">📁</div>
+            <div class="drop-zone__text">Drop your JSON file here or click to upload</div>
+            <div class="drop-zone__hint">Accepts .json files from the extraction script</div>
+            <input type="file" accept=".json,application/json" id="file-input" style="display:none">
+          </div>
+
+          <div class="or-divider">or paste JSON directly</div>
+
+          <!-- Paste Area -->
+          <div class="paste-area">
+            <textarea id="json-paste" placeholder='Paste your extracted JSON data here...'></textarea>
+          </div>
+
+          <!-- Actions -->
+          <div class="import-actions">
+            <button class="btn btn-primary btn-lg" id="btn-import" onclick="App.importData()">
+              📊 Import & Analyze
+            </button>
+            <button class="btn btn-secondary" id="btn-demo" onclick="App.loadDemo()">
+              🎮 Try Demo Data
+            </button>
+          </div>
+
+          <!-- Status -->
+          <div class="status-msg" id="import-status"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ ANALYTICS VIEW ══════ -->
+    <section class="view" id="view-analytics">
+      <div class="container dashboard-view">
+        <div class="dashboard-header">
+          <h2><svg style="width:24px;height:24px;vertical-align:middle;margin-right:8px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> Analytics</h2>
+          <div class="dashboard-actions">
+            <button class="btn btn-secondary" onclick="App.exportCSV()">📥 Export CSV</button>
+            <button class="btn btn-secondary" onclick="App.exportJSON()">📥 Export JSON</button>
+            <button class="btn btn-danger" onclick="App.clearData()">🗑️ Clear Data</button>
+          </div>
+        </div>
+
+        <!-- Stat Cards -->
+        <div class="stat-cards" id="stat-cards"></div>
+
+        <!-- Charts Row 1: Timeline + Hour -->
+        <div class="chart-grid">
+          <div class="chart-card" id="chart-timeline-card">
+            <canvas id="chart-timeline"></canvas>
+          </div>
+          <div class="chart-card" id="chart-hour-card">
+            <canvas id="chart-hour"></canvas>
+          </div>
+        </div>
+
+        <!-- Charts Row 2: Authors + Engagement -->
+        <div class="chart-grid">
+          <div class="chart-card" id="chart-authors-card">
+            <canvas id="chart-authors"></canvas>
+          </div>
+          <div class="chart-card" id="chart-engagement-card">
+            <canvas id="chart-engagement"></canvas>
+          </div>
+        </div>
+
+        <!-- Word Cloud -->
+        <div class="wordcloud-card" id="wordcloud-section">
+          <h3 class="section-title">☁️ Word Cloud</h3>
+          <canvas id="wordcloud-canvas"></canvas>
+        </div>
+
+        <!-- Charts Row 3: Languages + Media + Hashtags + Domains -->
+        <div class="chart-grid">
+          <div class="chart-card" id="chart-lang-card">
+            <canvas id="chart-languages"></canvas>
+          </div>
+          <div class="chart-card" id="chart-media-card">
+            <canvas id="chart-media"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card" id="chart-hashtags-card">
+            <canvas id="chart-hashtags"></canvas>
+          </div>
+          <div class="chart-card" id="chart-domains-card">
+            <canvas id="chart-domains"></canvas>
+          </div>
+        </div>
+
+        <!-- Day of Week -->
+        <div class="chart-grid">
+          <div class="chart-card" id="chart-dow-card">
+            <canvas id="chart-dayofweek"></canvas>
+          </div>
+          <div class="chart-card">
+            <!-- Top Mentions -->
+            <div id="top-mentions-list" style="padding: 8px;"></div>
+          </div>
+        </div>
+
+        <!-- Top Bookmarks -->
+        <div class="top-bookmarks" id="top-bookmarks-section">
+          <h3 class="section-title">🔥 Most Liked Bookmarks</h3>
+          <div class="bookmark-list" id="top-bookmarks-list"></div>
+        </div>
+
+        <!-- Hidden Gems -->
+        <div class="top-bookmarks" id="hidden-gems-section">
+          <h3 class="section-title">💎 Hidden Gems <span style="font-weight:400;font-size:0.8rem;color:var(--text-muted)">(high engagement, low followers)</span></h3>
+          <div class="bookmark-list" id="hidden-gems-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════ DASHBOARD VIEW ══════ -->
+    <section class="view" id="view-dashboard">
+      <div class="container" style="padding-top: var(--space-xl); padding-bottom: var(--space-3xl);">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom: var(--space-lg);">
+          <h2 style="display:flex;align-items:center;"><svg style="width:24px;height:24px;margin-right:8px;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg> Dashboard</h2>
+          <div style="color:var(--text-muted); font-size:0.875rem;" id="dashboard-count"></div>
+        </div>
+        
+        <div class="search-bar dashboard-controls">
+          <div class="search-input-wrapper">
+            <svg style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-muted);width:16px;height:16px" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+            <input type="text" id="search-input" placeholder="Search bookmarks...">
+          </div>
+          <div class="date-filter-group">
+            <input type="date" id="filter-date-from" title="From Date" class="filter-date">
+            <span style="color:var(--text-muted);">to</span>
+            <input type="date" id="filter-date-to" title="To Date" class="filter-date">
+          </div>
+          <select class="filter-select" id="filter-sort">
+            <option value="newest">Newest first</option>
+            <option value="oldest">Oldest first</option>
+            <option value="likes">Most liked</option>
+            <option value="retweets">Most retweeted</option>
+            <option value="views">Most viewed</option>
+          </select>
+          <select class="filter-select" id="filter-media">
+            <option value="">All types</option>
+            <option value="has_media">With media</option>
+            <option value="text_only">Text only</option>
+          </select>
+          <button class="btn btn-primary" onclick="App.onExplicitSearch()">Search</button>
+        </div>
+
+        <div class="pagination" id="pagination-top"></div>
+        <div class="bookmarks-grid" id="bookmarks-grid"></div>
+        <div class="pagination" id="pagination-bottom"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer class="footer">
+    <div class="container">
+      <p>🔒 100% client-side. No data sent to any server. Your bookmarks stay on your device.</p>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/extractor.js"></script>
+  <script src="js/ingestion.js"></script>
+  <script src="js/analysis.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/wordcloud.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
